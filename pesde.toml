@@ -1,7 +1,7 @@
 authors = ["raineyraine"]
 license = "MIT"
 name = "raineyraine/riggi_plugin"
-version = "0.2.3"
+version = "0.2.4"
 
 [dependencies]
 vide = { repo = "centau/vide", rev = "62d6750b2eb59a9e96c9b2be70fe9059656b123a" }

@@ -4,9 +4,9 @@
 # New tools can be added by running `rokit add <tool>` in a terminal.
 
 [tools]
-rojo = "rojo-rbx/rojo@7.7.0"
-pesde = "pesde-pkg/pesde@0.7.3+registry.0.2.3"
-luau-lsp = "JohnnyMorganz/luau-lsp@1.68.1"
-lute = "luau-lang/lute@1.0.1-nightly.20260710"
+rojo = "rojo-rbx/rojo@7.8.0"
+pesde = "pesde-pkg/pesde@0.7.6+registry.0.2.4"
+luau-lsp = "JohnnyMorganz/luau-lsp@1.71.0"
+lute = "luau-lang/lute@1.0.1-nightly.20261219"
 watchexec = "watchexec/watchexec@2.5.1"
-StyLua = "JohnnyMorganz/StyLua@2.6.0"
+StyLua = "JohnnyMorganz/StyLua@2.7.0"
