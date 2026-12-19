@@ -17,7 +17,7 @@ const function exec_and_await(args: { string }, options: process.ProcessRunOptio
 	return process.run(args, options)
 end
 
-function build(): path.Pathlike?
+const function build(): path.Pathlike?
 	if fs.exists(DIST) and fs.type(DIST) == "dir" then
 		fs.removeDirectory(DIST, { recursive = true })
 	end
@@ -38,30 +38,8 @@ function build(): path.Pathlike?
 		end
 	end
 
-	print(rt.dim "generating sourcemap")
-	result = exec_and_await({ "rojo", "sourcemap", "sourcemap.project.json", "-o", "sourcemap.json" }, {
-		stdio = "inherit",
-	})
-	if result.ok then
-		print(rt.green "sourcemap generated!\n")
-	else
-		print(rt.red "failed to generate sourcemap!\n")
-		return nil
-	end
-
-	print(rt.dim "running darklua..")
-	result = exec_and_await({ "darklua", "process", "src", "dist" }, {
-		stdio = "inherit",
-	})
-	if result.ok then
-		print(rt.green "darklua ran!\n")
-	else
-		print(rt.red "darklua failed!\n")
-		return nil
-	end
-
 	print(rt.dim "building..")
-	result = exec_and_await({ "rojo", "build", "build.project.json", "-o", "plugin.rbxm" }, {
+	result = exec_and_await({ "rojo", "build", "default.project.json", "-o", "plugin.rbxm" }, {
 		stdio = "inherit",
 	})
 	if result.ok then
@@ -75,13 +53,13 @@ function build(): path.Pathlike?
 end
 build_plugin.build = build
 
-function install()
-	print(rt.dim "copying to plugin path...")
+const function install()
 	local builtPath = build()
 	assert(builtPath, "no built plugin?")
 	local pluginPath = studio_install.get_plugin_path()
 	assert(pluginPath, "no plugin path?")
 
+	print(rt.dim "copying to plugin path...")
 	fs.copy(builtPath, path.join(pluginPath, "/riggi_plugin_dev.rbxm"), true)
 	print(rt.green "built plugin copied into studio!")
 end

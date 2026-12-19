@@ -1,0 +1,15 @@
+{
+    "name": "riggi-plugin",
+    "tree": {
+        "$className": "Folder",
+        "plugin": {
+            "$path": "src"
+        },
+        "assets": {
+            "$path": "./assets/plugin"
+        },
+        "roblox_packages": {
+            "$path": "roblox_packages"
+        }
+    }
+}
